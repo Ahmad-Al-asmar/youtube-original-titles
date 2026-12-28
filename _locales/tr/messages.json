@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "YouTube Original Titles"
+  },
+  "extDescription": {
+    "message": "YouTube video başlıklarının otomatik çevirisini kaldırır ve orijinal başlıkları ücretsiz gösterir."
+  },
+  "popupHeading": {
+    "message": "Orijinal Başlıklar"
+  },
+  "popupSubtitle": {
+    "message": "YouTube otomatik başlık çevirisini kapat"
+  },
+  "statusOn": {
+    "message": "Aktif"
+  },
+  "statusOff": {
+    "message": "Duraklatıldı"
+  },
+  "enableLabel": {
+    "message": "Uzantıyı etkinleştir"
+  },
+  "enableHint": {
+    "message": "Orijinal başlıkları otomatik göster"
+  },
+  "shortsLabel": {
+    "message": "Shorts dahil"
+  },
+  "shortsHint": {
+    "message": "YouTube Shorts başlıklarını geri yükle"
+  },
+  "displayModeTitle": {
+    "message": "Görünüm modu"
+  },
+  "modeOriginalName": {
+    "message": "Yalnızca orijinal"
+  },
+  "modeOriginalDesc": {
+    "message": "Tamamen orijinal başlıkla değiştir"
+  },
+  "modeDualName": {
+    "message": "Orijinal + Çeviri"
+  },
+  "modeDualDesc": {
+    "message": "Çeviriyi altta soluk göster"
+  },
+  "statRestored": {
+    "message": "Geri yüklenen"
+  },
+  "statCached": {
+    "message": "Önbellekteki"
+  },
+  "clearCacheBtn": {
+    "message": "Önbelleği temizle ve tara"
+  },
+  "clearingCacheBtn": {
+    "message": "Temizleniyor..."
+  },
+  "clearedCacheBtn": {
+    "message": "Temizlendi, taranıyor!"
+  },
+  "advancedSummary": {
+    "message": "Gelişmiş ayarlar (isteğe bağlı)"
+  },
+  "advancedHint": {
+    "message": "Anahtar olmadan ücretsiz çalışır. İsteğe bağlı ücretsiz YouTube Data API v3 anahtarıyla istek başına 50 video alınabilir."
+  },
+  "apiKeyPlaceholder": {
+    "message": "AIzaSy... (isteğe bağlı)"
+  },
+  "saveBtn": {
+    "message": "Kaydet"
+  },
+  "apiSavedMsg": {
+    "message": "API anahtarı kaydedildi"
+  },
+  "apiClearedMsg": {
+    "message": "Anahtar silindi (ücretsiz mod)"
+  },
+  "translatedPrefix": {
+    "message": "Çeviri:"
+  }
+}

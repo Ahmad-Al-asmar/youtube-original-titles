@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "YouTube Original Titles"
+  },
+  "extDescription": {
+    "message": "YouTube 동영상의 자동 번역된 제목을 무료로 원래 제목으로 복원합니다."
+  },
+  "popupHeading": {
+    "message": "원본 제목"
+  },
+  "popupSubtitle": {
+    "message": "YouTube 제목 자동 번역 해제"
+  },
+  "statusOn": {
+    "message": "활성"
+  },
+  "statusOff": {
+    "message": "일시정지"
+  },
+  "enableLabel": {
+    "message": "확장 프로그램 사용"
+  },
+  "enableHint": {
+    "message": "원본 제목을 자동으로 표시"
+  },
+  "shortsLabel": {
+    "message": "Shorts 포함"
+  },
+  "shortsHint": {
+    "message": "YouTube Shorts 제목도 복원"
+  },
+  "displayModeTitle": {
+    "message": "표시 모드"
+  },
+  "modeOriginalName": {
+    "message": "원본만"
+  },
+  "modeOriginalDesc": {
+    "message": "원본 제목으로 완전히 교체"
+  },
+  "modeDualName": {
+    "message": "원본 + 번역"
+  },
+  "modeDualDesc": {
+    "message": "번역을 아래에 작게 표시"
+  },
+  "statRestored": {
+    "message": "복원됨"
+  },
+  "statCached": {
+    "message": "캐시된 제목"
+  },
+  "clearCacheBtn": {
+    "message": "캐시 지우기 및 다시 스캔"
+  },
+  "clearingCacheBtn": {
+    "message": "지우는 중..."
+  },
+  "clearedCacheBtn": {
+    "message": "완료! 다시 스캔 중..."
+  },
+  "advancedSummary": {
+    "message": "고급 설정 (선택 사항)"
+  },
+  "advancedHint": {
+    "message": "API 키 없이 100% 무료로 작동합니다. 선택적으로 무료 YouTube Data API v3 키를 입력해 한 번에 50개씩 가져올 수 있습니다."
+  },
+  "apiKeyPlaceholder": {
+    "message": "AIzaSy... (선택 사항)"
+  },
+  "saveBtn": {
+    "message": "저장"
+  },
+  "apiSavedMsg": {
+    "message": "API 키가 저장되었습니다"
+  },
+  "apiClearedMsg": {
+    "message": "키가 삭제되었습니다 (무료 모드)"
+  },
+  "translatedPrefix": {
+    "message": "번역:"
+  }
+}

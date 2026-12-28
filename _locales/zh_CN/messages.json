@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "YouTube Original Titles"
+  },
+  "extDescription": {
+    "message": "免费自动恢复 YouTube 视频的原始未翻译标题。"
+  },
+  "popupHeading": {
+    "message": "原始标题"
+  },
+  "popupSubtitle": {
+    "message": "关闭 YouTube 标题自动翻译"
+  },
+  "statusOn": {
+    "message": "已启用"
+  },
+  "statusOff": {
+    "message": "已暂停"
+  },
+  "enableLabel": {
+    "message": "启用扩展"
+  },
+  "enableHint": {
+    "message": "自动显示视频原始标题"
+  },
+  "shortsLabel": {
+    "message": "包含 Shorts"
+  },
+  "shortsHint": {
+    "message": "恢复 YouTube Shorts 标题"
+  },
+  "displayModeTitle": {
+    "message": "显示模式"
+  },
+  "modeOriginalName": {
+    "message": "仅显示原文"
+  },
+  "modeOriginalDesc": {
+    "message": "完全替换为原始标题"
+  },
+  "modeDualName": {
+    "message": "原文 + 翻译"
+  },
+  "modeDualDesc": {
+    "message": "在下方淡色显示翻译"
+  },
+  "statRestored": {
+    "message": "本页已恢复"
+  },
+  "statCached": {
+    "message": "已缓存标题"
+  },
+  "clearCacheBtn": {
+    "message": "清除缓存并重新扫描"
+  },
+  "clearingCacheBtn": {
+    "message": "清除中..."
+  },
+  "clearedCacheBtn": {
+    "message": "已清除，正在扫描..."
+  },
+  "advancedSummary": {
+    "message": "高级设置（可选）"
+  },
+  "advancedHint": {
+    "message": "无需密钥即可免费使用。可选填写免费的 YouTube Data API v3 密钥以每次批量获取 50 个视频。"
+  },
+  "apiKeyPlaceholder": {
+    "message": "AIzaSy...（可选）"
+  },
+  "saveBtn": {
+    "message": "保存"
+  },
+  "apiSavedMsg": {
+    "message": "API 密钥已保存"
+  },
+  "apiClearedMsg": {
+    "message": "已清除密钥（免费模式）"
+  },
+  "translatedPrefix": {
+    "message": "翻译："
+  }
+}

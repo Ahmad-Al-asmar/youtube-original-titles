@@ -24,8 +24,10 @@ Works out of the box with **zero configuration and no paid APIs**.
 ### Before & After
 ![Before and After Comparison](assets/before-after.png)
 
-### Extension Popup (English & Arabic UI)
+### Extension Popup (12 Languages Supported)
 ![Extension Popup Preview](assets/popup-preview.png)
+
+**Supported UI Languages:** English (`en`), Arabic (`ar`, RTL), Spanish (`es`), French (`fr`), German (`de`), Turkish (`tr`), Portuguese – Brazil (`pt_BR`), Russian (`ru`), Japanese (`ja`), Korean (`ko`), Simplified Chinese (`zh_CN`), Hindi (`hi`).
 
 ## Features
 - **100% Free & Zero Setup:** Works immediately using YouTube's public `oEmbed` endpoint with `youtubei/v1/player` and `/watch` metadata fallbacks (optional support for your own free YouTube Data API v3 key for 50-video batching).
@@ -35,7 +37,8 @@ Works out of the box with **zero configuration and no paid APIs**.
 - **Full YouTube SPA Support:** Handles Home, Subscriptions, Search, Watch page (including tab title), sidebar recommendations, Playlists, Shorts, and modern `yt-lockup-view-model` cards.
 - **DOM Recycling Safe:** Tracks video IDs per card element to prevent stale titles during YouTube's virtualized feed recycling.
 - **Smart Caching & Pacing:** Local `chrome.storage.local` cache (up to 2,500 titles, 7-day TTL), request deduplication, concurrency control, and automatic retry on rate limits.
-- **Bilingual UI (i18n):** Automatically adapts to **English** and **Arabic (RTL)** based on your browser language.
+- **Smart DeArrow Coexistence:** Preserves DeArrow thumbnails, buttons, and anti-clickbait titles in the original language, while automatically restoring the creator's original title whenever the visible title is in a different language.
+- **12 UI Languages (i18n):** Automatically adapts to your browser language (including RTL support for Arabic).
 
 ## Installation
 
@@ -76,4 +79,4 @@ Licensed under the [MIT License](LICENSE).
 إضافة مجانية ومفتوحة المصدر لمتصفحات كروم وكروميوم (Manifest V3) لإلغاء الترجمة التلقائية لعناوين فيديوهات يوتيوب وعرض العنوان الأصلي دائمًا:
 - تعمل فورًا بدون الحاجة لأي اشتراك أو API Key مدفوع.
 - تدعم وضعين للعرض: **الأصلي فقط** أو **الأصلي + المترجم بخط خفيف تحته**.
-- تدعم الصفحة الرئيسية، الاشتراكات، البحث، صفحة المشاهدة، وShorts، وتتعامل مع واجهة المتصفح بالعربية والإنجليزية تلقائيًا.
+- تدعم الصفحة الرئيسية، الاشتراكات، البحث، صفحة المشاهدة، وShorts، وتتوافق بذكاء مع **DeArrow**، وتتوفر بـ **12 لغة واجهة** (العربية، الإنجليزية، الإسبانية، الفرنسية، الألمانية، التركية، البرتغالية، الروسية، اليابانية، الكورية، الصينية، والهندية) تلقائيًا حسب لغة المتصفح.

@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "YouTube Original Titles"
+  },
+  "extDescription": {
+    "message": "Restaura automáticamente los títulos originales de los videos de YouTube sin traducir y gratis."
+  },
+  "popupHeading": {
+    "message": "Títulos Originales"
+  },
+  "popupSubtitle": {
+    "message": "Desactiva la traducción automática de YouTube"
+  },
+  "statusOn": {
+    "message": "Activo"
+  },
+  "statusOff": {
+    "message": "En pausa"
+  },
+  "enableLabel": {
+    "message": "Activar extensión"
+  },
+  "enableHint": {
+    "message": "Mostrar títulos originales automáticamente"
+  },
+  "shortsLabel": {
+    "message": "Incluir Shorts"
+  },
+  "shortsHint": {
+    "message": "Restaurar títulos de YouTube Shorts"
+  },
+  "displayModeTitle": {
+    "message": "Modo de visualización"
+  },
+  "modeOriginalName": {
+    "message": "Solo original"
+  },
+  "modeOriginalDesc": {
+    "message": "Reemplazar con el título original"
+  },
+  "modeDualName": {
+    "message": "Original + Traducido"
+  },
+  "modeDualDesc": {
+    "message": "Mostrar traducción sutil debajo"
+  },
+  "statRestored": {
+    "message": "Restaurados"
+  },
+  "statCached": {
+    "message": "En caché"
+  },
+  "clearCacheBtn": {
+    "message": "Limpiar caché y volver a escanear"
+  },
+  "clearingCacheBtn": {
+    "message": "Limpiando..."
+  },
+  "clearedCacheBtn": {
+    "message": "¡Limpiado! Escaneando..."
+  },
+  "advancedSummary": {
+    "message": "Ajustes avanzados (opcional)"
+  },
+  "advancedHint": {
+    "message": "Funciona 100% gratis sin clave. Opcionalmente agrega una clave gratuita de YouTube Data API v3 para agrupar 50 videos por solicitud."
+  },
+  "apiKeyPlaceholder": {
+    "message": "AIzaSy... (opcional)"
+  },
+  "saveBtn": {
+    "message": "Guardar"
+  },
+  "apiSavedMsg": {
+    "message": "Clave API guardada"
+  },
+  "apiClearedMsg": {
+    "message": "Clave eliminada (modo gratuito)"
+  },
+  "translatedPrefix": {
+    "message": "Traducido:"
+  }
+}

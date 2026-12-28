@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "YouTube Original Titles"
+  },
+  "extDescription": {
+    "message": "YouTube動画の自動翻訳されたタイトルを無料で元のオリジナルタイトルに戻します。"
+  },
+  "popupHeading": {
+    "message": "オリジナルタイトル"
+  },
+  "popupSubtitle": {
+    "message": "YouTubeタイトルの自動翻訳を無効化"
+  },
+  "statusOn": {
+    "message": "有効"
+  },
+  "statusOff": {
+    "message": "停止中"
+  },
+  "enableLabel": {
+    "message": "拡張機能を有効化"
+  },
+  "enableHint": {
+    "message": "元のタイトルを自動で表示"
+  },
+  "shortsLabel": {
+    "message": "Shorts を含める"
+  },
+  "shortsHint": {
+    "message": "YouTube Shorts のタイトルも復元"
+  },
+  "displayModeTitle": {
+    "message": "表示モード"
+  },
+  "modeOriginalName": {
+    "message": "原文のみ"
+  },
+  "modeOriginalDesc": {
+    "message": "元のタイトルに完全に置換"
+  },
+  "modeDualName": {
+    "message": "原文 + 翻訳"
+  },
+  "modeDualDesc": {
+    "message": "翻訳を下に小さく表示"
+  },
+  "statRestored": {
+    "message": "復元済み"
+  },
+  "statCached": {
+    "message": "キャッシュ数"
+  },
+  "clearCacheBtn": {
+    "message": "キャッシュを削除して再スキャン"
+  },
+  "clearingCacheBtn": {
+    "message": "削除中..."
+  },
+  "clearedCacheBtn": {
+    "message": "削除完了！再スキャン中..."
+  },
+  "advancedSummary": {
+    "message": "詳細設定（任意）"
+  },
+  "advancedHint": {
+    "message": "APIキーなしで無料動作します。任意の無料 YouTube Data API v3 キーで1回に50件取得できます。"
+  },
+  "apiKeyPlaceholder": {
+    "message": "AIzaSy... (任意)"
+  },
+  "saveBtn": {
+    "message": "保存"
+  },
+  "apiSavedMsg": {
+    "message": "APIキーを保存しました"
+  },
+  "apiClearedMsg": {
+    "message": "キーを削除しました（無料モード）"
+  },
+  "translatedPrefix": {
+    "message": "翻訳:"
+  }
+}

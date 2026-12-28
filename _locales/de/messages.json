@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "YouTube Original Titles"
+  },
+  "extDescription": {
+    "message": "Stellt automatisch die unübersetzten Originaltitel von YouTube-Videos kostenlos wieder her."
+  },
+  "popupHeading": {
+    "message": "Originaltitel"
+  },
+  "popupSubtitle": {
+    "message": "Automatische Titelübersetzung deaktivieren"
+  },
+  "statusOn": {
+    "message": "Aktiv"
+  },
+  "statusOff": {
+    "message": "Pausiert"
+  },
+  "enableLabel": {
+    "message": "Erweiterung aktivieren"
+  },
+  "enableHint": {
+    "message": "Originaltitel automatisch anzeigen"
+  },
+  "shortsLabel": {
+    "message": "Shorts einbeziehen"
+  },
+  "shortsHint": {
+    "message": "Titel von YouTube Shorts wiederherstellen"
+  },
+  "displayModeTitle": {
+    "message": "Anzeigemodus"
+  },
+  "modeOriginalName": {
+    "message": "Nur Original"
+  },
+  "modeOriginalDesc": {
+    "message": "Vollständig durch Original ersetzen"
+  },
+  "modeDualName": {
+    "message": "Original + Übersetzt"
+  },
+  "modeDualDesc": {
+    "message": "Übersetzung dezent darunter"
+  },
+  "statRestored": {
+    "message": "Wiederhergestellt"
+  },
+  "statCached": {
+    "message": "Im Cache"
+  },
+  "clearCacheBtn": {
+    "message": "Cache leeren & neu scannen"
+  },
+  "clearingCacheBtn": {
+    "message": "Wird geleert..."
+  },
+  "clearedCacheBtn": {
+    "message": "Geleert & neu gescannt!"
+  },
+  "advancedSummary": {
+    "message": "Erweiterte Einstellungen (optional)"
+  },
+  "advancedHint": {
+    "message": "Funktioniert kostenlos ohne Schlüssel. Optional kann ein kostenloser YouTube Data API v3 Key für 50 Videos pro Anfrage genutzt werden."
+  },
+  "apiKeyPlaceholder": {
+    "message": "AIzaSy... (optional)"
+  },
+  "saveBtn": {
+    "message": "Speichern"
+  },
+  "apiSavedMsg": {
+    "message": "API-Schlüssel gespeichert"
+  },
+  "apiClearedMsg": {
+    "message": "Schlüssel entfernt (Gratismodus)"
+  },
+  "translatedPrefix": {
+    "message": "Übersetzt:"
+  }
+}

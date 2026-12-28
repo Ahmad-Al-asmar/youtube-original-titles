@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "YouTube Original Titles"
+  },
+  "extDescription": {
+    "message": "Бесплатно и автоматически возвращает оригинальные непереведённые названия видео на YouTube."
+  },
+  "popupHeading": {
+    "message": "Оригинальные названия"
+  },
+  "popupSubtitle": {
+    "message": "Отключение автоперевода названий YouTube"
+  },
+  "statusOn": {
+    "message": "Активно"
+  },
+  "statusOff": {
+    "message": "Пауза"
+  },
+  "enableLabel": {
+    "message": "Включить расширение"
+  },
+  "enableHint": {
+    "message": "Автоматически показывать оригинал"
+  },
+  "shortsLabel": {
+    "message": "Включить Shorts"
+  },
+  "shortsHint": {
+    "message": "Восстанавливать названия Shorts"
+  },
+  "displayModeTitle": {
+    "message": "Режим отображения"
+  },
+  "modeOriginalName": {
+    "message": "Только оригинал"
+  },
+  "modeOriginalDesc": {
+    "message": "Полная замена на оригинал"
+  },
+  "modeDualName": {
+    "message": "Оригинал + Перевод"
+  },
+  "modeDualDesc": {
+    "message": "Показывать перевод ниже"
+  },
+  "statRestored": {
+    "message": "Восстановлено"
+  },
+  "statCached": {
+    "message": "В кэше"
+  },
+  "clearCacheBtn": {
+    "message": "Очистить кэш и перепроверить"
+  },
+  "clearingCacheBtn": {
+    "message": "Очистка..."
+  },
+  "clearedCacheBtn": {
+    "message": "Очищено! Сканирование..."
+  },
+  "advancedSummary": {
+    "message": "Расширенные настройки (необязательно)"
+  },
+  "advancedHint": {
+    "message": "Работает бесплатно без ключа. При желании укажите бесплатный ключ YouTube Data API v3 для загрузки до 50 видео за запрос."
+  },
+  "apiKeyPlaceholder": {
+    "message": "AIzaSy... (необязательно)"
+  },
+  "saveBtn": {
+    "message": "Сохранить"
+  },
+  "apiSavedMsg": {
+    "message": "API-ключ сохранён"
+  },
+  "apiClearedMsg": {
+    "message": "Ключ удалён (бесплатный режим)"
+  },
+  "translatedPrefix": {
+    "message": "Перевод:"
+  }
+}

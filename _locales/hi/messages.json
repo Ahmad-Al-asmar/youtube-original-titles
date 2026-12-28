@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "YouTube Original Titles"
+  },
+  "extDescription": {
+    "message": "YouTube वीडियो के स्वचालित रूप से अनुवादित शीर्षकों को मुफ्त में मूल शीर्षक में वापस बदलता है।"
+  },
+  "popupHeading": {
+    "message": "मूल शीर्षक"
+  },
+  "popupSubtitle": {
+    "message": "YouTube शीर्षक अनुवाद बंद करें"
+  },
+  "statusOn": {
+    "message": "सक्रिय"
+  },
+  "statusOff": {
+    "message": "रोका गया"
+  },
+  "enableLabel": {
+    "message": "एक्सटेंशन चालू करें"
+  },
+  "enableHint": {
+    "message": "मूल शीर्षक अपने आप दिखाएं"
+  },
+  "shortsLabel": {
+    "message": "Shorts शामिल करें"
+  },
+  "shortsHint": {
+    "message": "YouTube Shorts शीर्षक भी वापस लाएं"
+  },
+  "displayModeTitle": {
+    "message": "दिखाने का तरीका"
+  },
+  "modeOriginalName": {
+    "message": "केवल मूल"
+  },
+  "modeOriginalDesc": {
+    "message": "पूरी तरह मूल शीर्षक से बदलें"
+  },
+  "modeDualName": {
+    "message": "मूल + अनुवाद"
+  },
+  "modeDualDesc": {
+    "message": "नीचे हल्का अनुवाद दिखाएं"
+  },
+  "statRestored": {
+    "message": "वापस लाए गए"
+  },
+  "statCached": {
+    "message": "कैश किए गए"
+  },
+  "clearCacheBtn": {
+    "message": "कैश साफ करें और फिर स्कैन करें"
+  },
+  "clearingCacheBtn": {
+    "message": "साफ हो रहा है..."
+  },
+  "clearedCacheBtn": {
+    "message": "साफ हो गया! स्कैन जारी..."
+  },
+  "advancedSummary": {
+    "message": "उन्नत सेटिंग्स (वैकल्पिक)"
+  },
+  "advancedHint": {
+    "message": "बिना किसी कुंजी के मुफ्त काम करता है। चाहें तो एक बार में 50 वीडियो लाने के लिए मुफ्त YouTube Data API v3 कुंजी जोड़ें।"
+  },
+  "apiKeyPlaceholder": {
+    "message": "AIzaSy... (वैकल्पिक)"
+  },
+  "saveBtn": {
+    "message": "सहेजें"
+  },
+  "apiSavedMsg": {
+    "message": "API कुंजी सहेजी गई"
+  },
+  "apiClearedMsg": {
+    "message": "कुंजी हटाई गई (मुफ्त मोड)"
+  },
+  "translatedPrefix": {
+    "message": "अनुवाद:"
+  }
+}

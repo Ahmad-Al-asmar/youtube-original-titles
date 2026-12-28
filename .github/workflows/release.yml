@@ -26,9 +26,21 @@ jobs:
           node --check background.js
           node --check content.js
           node --check popup.js
-          node -e "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8'))"
-          node -e "JSON.parse(require('fs').readFileSync('_locales/en/messages.json', 'utf8'))"
-          node -e "JSON.parse(require('fs').readFileSync('_locales/ar/messages.json', 'utf8'))"
+          node -e "
+            const fs = require('fs');
+            const path = require('path');
+            JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+            const enKeys = Object.keys(JSON.parse(fs.readFileSync('_locales/en/messages.json', 'utf8'))).sort();
+            for (const dir of fs.readdirSync('_locales')) {
+              const p = path.join('_locales', dir, 'messages.json');
+              const data = JSON.parse(fs.readFileSync(p, 'utf8'));
+              const keys = Object.keys(data).sort();
+              if (JSON.stringify(keys) !== JSON.stringify(enKeys)) {
+                throw new Error('Locale key mismatch in ' + dir);
+              }
+            }
+            console.log('Validated manifest and all', fs.readdirSync('_locales').length, 'locales.');
+          "
 
       - name: Package extension zip
         run: |

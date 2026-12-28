@@ -18,7 +18,7 @@ node --check content.js
 node --check popup.js
 ```
 
-Also ensure both `_locales/en/messages.json` and `_locales/ar/messages.json` stay valid JSON and in sync when adding or editing UI strings.
+Also ensure every locale file under `_locales/*/messages.json` stays valid JSON and keeps the exact same keys as `_locales/en/messages.json` when adding or editing UI strings. Pull requests adding new languages are very welcome!
 
 ## Reporting Issues
 YouTube frequently updates its DOM (`yt-lockup-view-model`, Polymer components, Shorts cards, etc.). If you spot a card or page where titles stay translated:
