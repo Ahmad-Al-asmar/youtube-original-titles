@@ -9,6 +9,7 @@
   };
 
   let settings = { ...DEFAULT_SETTINGS };
+  let lastPageUrl = location.href;
   const titleCache = new Map(); // videoId -> string
   const trackedTargets = new Map(); // textEl -> target
   const restoredVideoIds = new Set(); // videoIds whose title differed from translated & got restored
@@ -18,6 +19,7 @@
   let batchTimer = null;
   let scanTimer = null;
   let scrollTimer = null;
+  let safetySweepTimer = null;
   let intersectionObserver = null;
   let mutationObserver = null;
 
@@ -95,6 +97,30 @@
     return rect.bottom >= -margin && rect.top <= window.innerHeight + margin;
   }
 
+  function pickTitleSpan(container) {
+    if (!container) return null;
+    const candidates = container.querySelectorAll(
+      'span.yt-core-attributed-string, span.ytAttributedStringHost, [role="text"]'
+    );
+    if (candidates.length === 0) return null;
+
+    // Prefer visible elements and ignore DeArrow's hidden .cbCustomTitle clone
+    let nonCbFallback = null;
+    for (const el of candidates) {
+      if (el.closest('button')) continue;
+      const isCb = el.classList.contains('cbCustomTitle');
+      const isHidden = el.style && el.style.display === 'none';
+      if (!isCb && !isHidden) return el;
+      if (!isCb && !nonCbFallback) nonCbFallback = el;
+    }
+    if (nonCbFallback) return nonCbFallback;
+
+    for (const el of candidates) {
+      if (!el.closest('button')) return el;
+    }
+    return null;
+  }
+
   /**
    * Finds the leaf title text element and anchor inside a video card container.
    */
@@ -120,33 +146,56 @@
 
     // 1. Newer YouTube yt-lockup-view-model (both standard and -wiz variants)
     if (card.tagName === 'YT-LOCKUP-VIEW-MODEL') {
-      const link =
+      // Skip playlist / collection cards so we never replace a playlist title with a video title
+      if (card.querySelector('yt-collections-stack, a[href^="/playlist"]')) {
+        return null;
+      }
+
+      const titleLink =
         card.querySelector('a.yt-lockup-metadata-view-model__title[href]') ||
         card.querySelector('a.yt-lockup-metadata-view-model-wiz__title[href]') ||
+        card.querySelector('a.ytLockupMetadataViewModelTitle[href]') ||
         card.querySelector('h3 a[href*="/watch"], h3 a[href*="/shorts/"], h3 a[href*="/live/"]') ||
         card.querySelector(
-          '.yt-lockup-metadata-view-model__text-container a[href*="/watch"], .yt-lockup-metadata-view-model-wiz__text-container a[href*="/watch"]'
+          '.yt-lockup-metadata-view-model__text-container a[href*="/watch"], .yt-lockup-metadata-view-model-wiz__text-container a[href*="/watch"], .ytLockupMetadataViewModelTextContainer a[href*="/watch"]'
         ) ||
         card.querySelector(
           'yt-lockup-metadata-view-model a[href*="/watch"], yt-lockup-metadata-view-model a[href*="/shorts/"], yt-lockup-metadata-view-model a[href*="/live/"]'
         );
-      if (!link) return null;
-      const href = link.getAttribute('href');
+
+      const fallbackLink =
+        titleLink ||
+        card.querySelector('a.yt-lockup-view-model__content-image[href], a.ytLockupViewModelContentImage[href]') ||
+        card.querySelector('yt-thumbnail-view-model a[href*="/watch"], yt-thumbnail-view-model a[href*="/shorts/"]') ||
+        card.querySelector('a[href*="/watch?v="], a[href*="/shorts/"], a[href*="/live/"]');
+
+      if (!fallbackLink) return null;
+      const href = fallbackLink.getAttribute('href');
       const videoId = extractVideoIdFromUrl(href);
       if (!videoId) return null;
 
+      const titleContainer =
+        titleLink ||
+        card.querySelector(
+          '.yt-lockup-metadata-view-model__title, .yt-lockup-metadata-view-model-wiz__title, .ytLockupMetadataViewModelTitle'
+        ) ||
+        card.querySelector('yt-lockup-metadata-view-model h3, h3');
+
+      if (!titleContainer) return null;
+
       const textEl =
-        link.querySelector('span.yt-core-attributed-string') ||
-        link.querySelector('[role="text"]') ||
-        link;
+        pickTitleSpan(titleContainer) ||
+        (titleContainer.tagName === 'H3'
+          ? titleContainer.querySelector('a, span:not(.cbCustomTitle)') || titleContainer
+          : titleContainer);
 
       return {
         videoId,
         isShort: isShortsHref(href),
         cardEl: card,
         textEl,
-        linkEl: link,
-        subAnchorEl: link.closest('h3') || link
+        linkEl: titleLink || fallbackLink,
+        subAnchorEl: titleContainer.closest('h3') || titleContainer
       };
     }
 
@@ -198,13 +247,15 @@
       card.querySelector('yt-formatted-string#video-title') ||
       card.querySelector('#video-title') ||
       card.querySelector('span#video-title') ||
+      card.querySelector('yt-formatted-string#title') ||
+      card.querySelector('h3 yt-formatted-string') ||
       card.querySelector('h3 a');
 
     if (!titleCandidate) return null;
 
     const textEl =
-      titleCandidate.querySelector('yt-formatted-string') ||
-      titleCandidate.querySelector('span.yt-core-attributed-string') ||
+      titleCandidate.querySelector('yt-formatted-string:not(.cbCustomTitle)') ||
+      pickTitleSpan(titleCandidate) ||
       titleCandidate;
 
     return {
@@ -230,10 +281,10 @@
     }
 
     const textEl =
-      document.querySelector('ytd-watch-metadata #title h1 yt-formatted-string') ||
-      document.querySelector('#above-the-fold #title h1 yt-formatted-string') ||
-      document.querySelector('ytd-video-primary-info-renderer h1 yt-formatted-string') ||
-      document.querySelector('h2.slim-video-information-title .yt-core-attributed-string');
+      document.querySelector('ytd-watch-metadata #title h1 yt-formatted-string:not(.cbCustomTitle)') ||
+      document.querySelector('#above-the-fold #title h1 yt-formatted-string:not(.cbCustomTitle)') ||
+      document.querySelector('ytd-video-primary-info-renderer h1 yt-formatted-string:not(.cbCustomTitle)') ||
+      document.querySelector('h2.slim-video-information-title .yt-core-attributed-string:not(.cbCustomTitle)');
 
     if (!textEl) return null;
 
@@ -439,6 +490,9 @@
     if (textEl.hasAttribute('title')) {
       textEl.setAttribute('title', originalTitle);
     }
+    if (subAnchorEl && subAnchorEl !== textEl && subAnchorEl.hasAttribute('title')) {
+      subAnchorEl.setAttribute('title', originalTitle);
+    }
     if (linkEl && linkEl !== textEl) {
       if (linkEl.hasAttribute('title')) {
         linkEl.setAttribute('title', originalTitle);
@@ -573,12 +627,12 @@
     if (card.dataset.ytOrigObserved === '1') {
       const target = resolveCardTarget(card);
       if (target) {
-        const cached = titleCache.get(target.videoId);
+        const applied = target.textEl.dataset.ytOrigApplied;
         const needsSync =
-          cached ||
           target.textEl.dataset.ytOrigId !== target.videoId ||
-          (!target.textEl.dataset.ytOrigApplied && isNearViewport(card));
-        if (needsSync) {
+          !applied ||
+          target.textEl.textContent !== applied;
+        if (needsSync && (titleCache.has(target.videoId) || isNearViewport(card))) {
           syncElementState(target);
         }
       }
@@ -641,7 +695,11 @@
         }
         if (
           m.type === 'attributes' &&
-          (m.attributeName === 'href' || m.attributeName === 'video-id' || m.attributeName === 'is-active')
+          (m.attributeName === 'href' ||
+            m.attributeName === 'video-id' ||
+            m.attributeName === 'is-active' ||
+            m.attributeName === 'hidden' ||
+            m.attributeName === 'selected')
         ) {
           shouldScan = true;
           break;
@@ -667,13 +725,18 @@
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ['href', 'video-id', 'is-active'],
+      attributeFilter: ['href', 'video-id', 'is-active', 'hidden', 'selected'],
       characterData: true
     });
 
     window.addEventListener('yt-navigate-finish', () => {
+      if (location.href !== lastPageUrl) {
+        lastPageUrl = location.href;
+        restoredVideoIds.clear();
+      }
       scheduleScan(50);
       setTimeout(scanPage, 350);
+      setTimeout(scanPage, 900);
     });
 
     window.addEventListener('yt-page-data-updated', () => {
@@ -742,6 +805,14 @@
 
     setupObservers();
     scanPage();
+
+    safetySweepTimer = setInterval(() => {
+      if (!chrome?.runtime?.id) {
+        clearInterval(safetySweepTimer);
+        return;
+      }
+      scanPage();
+    }, 1500);
   }
 
   init();
