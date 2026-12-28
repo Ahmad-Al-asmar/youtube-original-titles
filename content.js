@@ -97,28 +97,222 @@
     return rect.bottom >= -margin && rect.top <= window.innerHeight + margin;
   }
 
-  function pickTitleSpan(container) {
-    if (!container) return null;
+  const NON_LATIN_SCRIPTS = [
+    ['Arabic', /\p{Script=Arabic}/gu],
+    ['Hebrew', /\p{Script=Hebrew}/gu],
+    ['Cyrillic', /\p{Script=Cyrillic}/gu],
+    ['Greek', /\p{Script=Greek}/gu],
+    ['Hangul', /\p{Script=Hangul}/gu],
+    ['Devanagari', /\p{Script=Devanagari}/gu],
+    ['Thai', /\p{Script=Thai}/gu],
+    ['Bengali', /\p{Script=Bengali}/gu],
+    ['Tamil', /\p{Script=Tamil}/gu],
+    ['Telugu', /\p{Script=Telugu}/gu],
+    ['Georgian', /\p{Script=Georgian}/gu],
+    ['Armenian', /\p{Script=Armenian}/gu],
+    ['CJK', /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu]
+  ];
+
+  const LATIN_LANG_PROFILES = {
+    en: {
+      diacritics: null,
+      words: new Set([
+        'the', 'is', 'are', 'was', 'were', 'how', 'why', 'what', 'when', 'where',
+        'who', 'which', 'this', 'that', 'these', 'those', 'with', 'from', 'for',
+        'you', 'your', 'my', 'our', 'we', 'they', 'their', 'not', 'but', 'and',
+        'of', 'to', 'out', 'into', 'about', 'after', 'before', 'without', 'through',
+        'during', 'between', 'under', 'over', 'again', 'should', 'would', 'could',
+        'will', 'can', 'just', 'only', 'also', 'than', 'then', 'does', 'did',
+        'has', 'have', 'had', 'been', 'because', 'made', 'full', 'new', 'work',
+        'works', 'learn', 'explained', 'every', 'first', 'best', 'real', 'using'
+      ])
+    },
+    es: {
+      diacritics: /[¿¡ñ]/i,
+      words: new Set([
+        'el', 'la', 'los', 'las', 'un', 'una', 'de', 'del', 'que', 'en', 'por', 'para',
+        'con', 'como', 'cómo', 'qué', 'porqué', 'porque', 'funciona', 'todo', 'esta',
+        'este', 'más', 'pero', 'sin', 'sobre', 'hacer', 'está', 'son'
+      ])
+    },
+    fr: {
+      diacritics: /[œæçêëîïùû]/i,
+      words: new Set([
+        'le', 'la', 'les', 'un', 'une', 'des', 'de', 'du', 'que', 'qui', 'pour', 'avec',
+        'dans', 'sur', 'pas', 'est', 'sont', 'comment', 'pourquoi', 'mais', 'tout',
+        'plus', 'sans', 'ce', 'cette', 'ces', 'mon', 'ton', 'son', 'vous', 'nous'
+      ])
+    },
+    de: {
+      diacritics: /[ßäöü]/i,
+      words: new Set([
+        'der', 'die', 'das', 'ein', 'eine', 'und', 'oder', 'nicht', 'mit', 'für', 'von',
+        'auf', 'wie', 'warum', 'was', 'ist', 'sind', 'ich', 'du', 'wir', 'sie', 'uber',
+        'über', 'aber', 'mein', 'dein', 'ohne', 'nach', 'bei', 'aus', 'dass'
+      ])
+    },
+    tr: {
+      diacritics: /[ğĞıİşŞ]/,
+      words: new Set([
+        'bir', 've', 'bu', 'için', 'ile', 'nasıl', 'neden', 'ne', 'ama', 'çok', 'daha',
+        'en', 'gibi', 'olarak', 'kadar', 'var', 'yok', 'ben', 'sen', 'biz', 'siz', 'yeni',
+        'tüm', 'olan', 'değil', 'mi', 'mı', 'mu', 'mü', 'şöyle', 'böyle'
+      ])
+    },
+    pt: {
+      diacritics: /[ãõçêáéíóú]/i,
+      words: new Set([
+        'o', 'os', 'as', 'um', 'uma', 'de', 'do', 'da', 'dos', 'das', 'que', 'em', 'por',
+        'para', 'com', 'como', 'porque', 'não', 'mais', 'mas', 'sem', 'sobre', 'você',
+        'seu', 'sua', 'esse', 'essa', 'isso', 'é', 'são', 'está'
+      ])
+    },
+    it: {
+      diacritics: /[àèéìòù]/i,
+      words: new Set([
+        'il', 'lo', 'la', 'gli', 'le', 'un', 'una', 'di', 'del', 'della', 'che', 'per',
+        'con', 'come', 'perché', 'non', 'più', 'ma', 'senza', 'sono', 'è', 'questa',
+        'questo', 'tutto', 'nel', 'nella', 'suo', 'mia', 'tuo'
+      ])
+    }
+  };
+
+  function countMatches(str, regex) {
+    regex.lastIndex = 0;
+    const matches = str.match(regex);
+    return matches ? matches.length : 0;
+  }
+
+  function tokenizeWords(str) {
+    return (str || '')
+      .toLowerCase()
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter((w) => w.length >= 2);
+  }
+
+  function tokenSimilarity(a, b) {
+    const setA = new Set(tokenizeWords(a));
+    const setB = new Set(tokenizeWords(b));
+    if (setA.size === 0 || setB.size === 0) return 0;
+    let shared = 0;
+    for (const w of setA) {
+      if (setB.has(w)) shared++;
+    }
+    return shared / Math.min(setA.size, setB.size);
+  }
+
+  function scoreLatinLang(text, profile) {
+    const words = tokenizeWords(text);
+    let wordHits = 0;
+    for (const w of words) {
+      if (profile.words.has(w)) wordHits++;
+    }
+    const hasDiacritic = profile.diacritics ? profile.diacritics.test(text) : false;
+    return { wordHits, hasDiacritic };
+  }
+
+  function hasDifferentScript(a, b) {
+    for (const [, regex] of NON_LATIN_SCRIPTS) {
+      const ca = countMatches(a, regex);
+      const cb = countMatches(b, regex);
+      if (ca >= 2 && cb === 0) return true;
+      if (cb >= 2 && ca === 0) return true;
+      if (ca >= 5 && cb < ca * 0.15) return true;
+      if (cb >= 5 && ca < cb * 0.15) return true;
+    }
+    return false;
+  }
+
+  function hasDifferentLatinLanguage(orig, cand) {
+    const scoresOrig = {};
+    const scoresCand = {};
+    for (const [lang, profile] of Object.entries(LATIN_LANG_PROFILES)) {
+      scoresOrig[lang] = scoreLatinLang(orig, profile);
+      scoresCand[lang] = scoreLatinLang(cand, profile);
+    }
+
+    const strong = (s, lang) => {
+      if (lang === 'en') return s.wordHits >= 2;
+      return s.wordHits >= 2 || (s.hasDiacritic && s.wordHits >= 1);
+    };
+    const absent = (s, lang) => {
+      if (lang === 'en') return s.wordHits === 0;
+      return s.wordHits === 0 && !s.hasDiacritic;
+    };
+
+    for (const langA of Object.keys(LATIN_LANG_PROFILES)) {
+      if (strong(scoresOrig[langA], langA) && absent(scoresCand[langA], langA)) {
+        for (const langB of Object.keys(LATIN_LANG_PROFILES)) {
+          if (langB !== langA && strong(scoresCand[langB], langB) && absent(scoresOrig[langB], langB)) {
+            return true;
+          }
+        }
+      }
+      if (strong(scoresCand[langA], langA) && absent(scoresOrig[langA], langA)) {
+        for (const langB of Object.keys(LATIN_LANG_PROFILES)) {
+          if (langB !== langA && strong(scoresOrig[langB], langB) && absent(scoresCand[langB], langB)) {
+            return true;
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Returns true if `candidateTitle` appears to be in a different language than `originalTitle`.
+   * Conservative for Latin-vs-Latin so legitimate DeArrow rewrites in the same language are kept.
+   */
+  function isLikelyDifferentLanguage(originalTitle, candidateTitle, ytTranslatedHint = '') {
+    const orig = normalizeText(originalTitle);
+    const cand = normalizeText(candidateTitle);
+    if (!orig || !cand || orig === cand) return false;
+
+    if (hasDifferentScript(orig, cand)) return true;
+    if (hasDifferentLatinLanguage(orig, cand)) return true;
+
+    // If YouTube's own title was already detected as translated and DeArrow just formatted a copy of it
+    const hint = normalizeText(ytTranslatedHint);
+    if (hint && hint !== orig) {
+      const hintTranslated = hasDifferentScript(orig, hint) || hasDifferentLatinLanguage(orig, hint);
+      if (hintTranslated && tokenSimilarity(cand, hint) >= 0.5) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  function isElHidden(el) {
+    if (!el) return true;
+    if (el.style && el.style.display === 'none') return true;
+    if (el.isConnected) {
+      try {
+        return getComputedStyle(el).display === 'none';
+      } catch {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  function findTitleSpans(container) {
+    if (!container) return { origEl: null, cbEl: null };
     const candidates = container.querySelectorAll(
       'span.yt-core-attributed-string, span.ytAttributedStringHost, [role="text"]'
     );
-    if (candidates.length === 0) return null;
+    let origEl = null;
+    let cbEl = null;
 
-    // Prefer visible elements and ignore DeArrow's hidden .cbCustomTitle clone
-    let nonCbFallback = null;
     for (const el of candidates) {
       if (el.closest('button')) continue;
-      const isCb = el.classList.contains('cbCustomTitle');
-      const isHidden = el.style && el.style.display === 'none';
-      if (!isCb && !isHidden) return el;
-      if (!isCb && !nonCbFallback) nonCbFallback = el;
+      if (el.classList.contains('cbCustomTitle')) {
+        if (!cbEl) cbEl = el;
+      } else if (!origEl) {
+        origEl = el;
+      }
     }
-    if (nonCbFallback) return nonCbFallback;
-
-    for (const el of candidates) {
-      if (!el.closest('button')) return el;
-    }
-    return null;
+    return { origEl, cbEl };
   }
 
   /**
@@ -183,17 +377,21 @@
 
       if (!titleContainer) return null;
 
-      const textEl =
-        pickTitleSpan(titleContainer) ||
-        (titleContainer.tagName === 'H3'
+      const { origEl, cbEl } = findTitleSpans(titleContainer);
+      const fallbackTextEl =
+        titleContainer.tagName === 'H3'
           ? titleContainer.querySelector('a, span:not(.cbCustomTitle)') || titleContainer
-          : titleContainer);
+          : titleContainer;
+      const resolvedOrigEl = origEl || (cbEl ? null : fallbackTextEl);
+      const primaryEl = resolvedOrigEl || cbEl || fallbackTextEl;
 
       return {
         videoId,
         isShort: isShortsHref(href),
         cardEl: card,
-        textEl,
+        origEl: resolvedOrigEl,
+        cbEl,
+        textEl: primaryEl,
         linkEl: titleLink || fallbackLink,
         subAnchorEl: titleContainer.closest('h3') || titleContainer
       };
@@ -253,16 +451,19 @@
 
     if (!titleCandidate) return null;
 
-    const textEl =
-      titleCandidate.querySelector('yt-formatted-string:not(.cbCustomTitle)') ||
-      pickTitleSpan(titleCandidate) ||
-      titleCandidate;
+    const { origEl: spanOrig, cbEl: spanCb } = findTitleSpans(titleCandidate);
+    const ytFmtOrig = titleCandidate.querySelector('yt-formatted-string:not(.cbCustomTitle)');
+    const ytFmtCb = titleCandidate.querySelector('yt-formatted-string.cbCustomTitle');
+    const resolvedCbEl = ytFmtCb || spanCb || null;
+    const resolvedOrigEl = ytFmtOrig || spanOrig || (resolvedCbEl ? null : titleCandidate);
 
     return {
       videoId,
       isShort: isShortsHref(href),
       cardEl: card,
-      textEl,
+      origEl: resolvedOrigEl,
+      cbEl: resolvedCbEl,
+      textEl: resolvedOrigEl || resolvedCbEl || titleCandidate,
       linkEl: titleCandidate.tagName === 'A' ? titleCandidate : link,
       subAnchorEl: titleCandidate.closest('h3') || titleCandidate
     };
@@ -280,11 +481,15 @@
       }
     }
 
-    const textEl =
-      document.querySelector('ytd-watch-metadata #title h1 yt-formatted-string:not(.cbCustomTitle)') ||
-      document.querySelector('#above-the-fold #title h1 yt-formatted-string:not(.cbCustomTitle)') ||
-      document.querySelector('ytd-video-primary-info-renderer h1 yt-formatted-string:not(.cbCustomTitle)') ||
+    const h1 =
+      document.querySelector('ytd-watch-metadata #title h1') ||
+      document.querySelector('#above-the-fold #title h1') ||
+      document.querySelector('ytd-video-primary-info-renderer h1');
+    const origEl =
+      (h1 && h1.querySelector('yt-formatted-string:not(.cbCustomTitle)')) ||
       document.querySelector('h2.slim-video-information-title .yt-core-attributed-string:not(.cbCustomTitle)');
+    const cbEl = h1 ? h1.querySelector('.cbCustomTitle') : null;
+    const textEl = origEl || cbEl;
 
     if (!textEl) return null;
 
@@ -293,9 +498,11 @@
       isShort: false,
       isWatchMain: true,
       cardEl: watchMeta || textEl.closest('ytd-video-primary-info-renderer') || document.body,
+      origEl,
+      cbEl,
       textEl,
       linkEl: null,
-      subAnchorEl: textEl.closest('h1') || textEl
+      subAnchorEl: h1 || textEl
     };
   }
 
@@ -391,44 +598,107 @@
     }
   }
 
-  /**
-   * Keeps track of original translated title per element & handles YouTube DOM recycling.
-   */
-  function syncElementState(target) {
-    const { videoId, textEl, subAnchorEl, cardEl, isShort, isWatchMain } = target;
-    if (!textEl) return;
+  function syncSpanBaseline(el, videoId) {
+    if (!el) return { ready: false, baseline: '' };
 
-    trackedTargets.set(textEl, target);
-
-    const prevVideoId = textEl.dataset.ytOrigId;
-    const prevPendingId = textEl.dataset.ytOrigPendingId;
-    const currentText = textEl.textContent || '';
+    const prevVideoId = el.dataset.ytOrigId;
+    const prevPendingId = el.dataset.ytOrigPendingId;
+    const currentText = el.textContent || '';
     const normCurrent = normalizeText(currentText);
 
-    // If YouTube recycled this DOM element for a different video, reset saved baseline
     if ((prevVideoId && prevVideoId !== videoId) || (prevPendingId && prevPendingId !== videoId)) {
       const staleCandidates = [
-        textEl.dataset.ytOrigTranslated,
-        textEl.dataset.ytOrigApplied,
-        textEl.dataset.ytOrigStale
+        el.dataset.ytOrigTranslated,
+        el.dataset.ytOrigApplied,
+        el.dataset.ytOrigStale
       ]
         .filter(Boolean)
         .map(normalizeText);
 
-      delete textEl.dataset.ytOrigId;
-      delete textEl.dataset.ytOrigPendingId;
-      delete textEl.dataset.ytOrigTranslated;
-      delete textEl.dataset.ytOrigApplied;
-      delete textEl.dataset.ytOrigStale;
-      removeDualSub(subAnchorEl, cardEl);
+      delete el.dataset.ytOrigId;
+      delete el.dataset.ytOrigPendingId;
+      delete el.dataset.ytOrigTranslated;
+      delete el.dataset.ytOrigApplied;
+      delete el.dataset.ytOrigStale;
+      delete el.dataset.ytOrigDecision;
 
       if (normCurrent && staleCandidates.includes(normCurrent)) {
-        textEl.dataset.ytOrigStale = normCurrent;
+        el.dataset.ytOrigStale = normCurrent;
       }
+    }
+
+    if (!el.dataset.ytOrigId) {
+      if (!normCurrent || normCurrent === el.dataset.ytOrigStale) {
+        el.dataset.ytOrigPendingId = videoId;
+        return { ready: false, baseline: '' };
+      }
+      delete el.dataset.ytOrigPendingId;
+      delete el.dataset.ytOrigStale;
+      el.dataset.ytOrigId = videoId;
+      el.dataset.ytOrigTranslated = currentText;
     } else {
-      // Remove any stray subtitle left over inside a recycled card wrapper
+      const normApplied = normalizeText(el.dataset.ytOrigApplied);
+      const normTranslated = normalizeText(el.dataset.ytOrigTranslated);
+      if (normCurrent && normCurrent !== normApplied && normCurrent !== normTranslated) {
+        el.dataset.ytOrigTranslated = currentText;
+        delete el.dataset.ytOrigApplied;
+        delete el.dataset.ytOrigDecision;
+      }
+    }
+
+    return { ready: true, baseline: el.dataset.ytOrigTranslated || '' };
+  }
+
+  function restoreSpanBaseline(el) {
+    if (!el) return;
+    const baseline = el.dataset.ytOrigTranslated;
+    if (baseline && el.textContent !== baseline) {
+      el.textContent = baseline;
+    }
+    if (baseline && el.hasAttribute('title') && el.dataset.ytOrigApplied) {
+      el.setAttribute('title', baseline);
+    }
+    delete el.dataset.ytOrigApplied;
+    delete el.dataset.ytOrigDecision;
+  }
+
+  function applyTitleToSpan(el, originalTitle) {
+    if (!el) return;
+    if (el.textContent !== originalTitle) {
+      el.textContent = originalTitle;
+    }
+    if (el.hasAttribute('is-empty')) {
+      el.removeAttribute('is-empty');
+    }
+    el.dataset.ytOrigApplied = originalTitle;
+    if (el.hasAttribute('title')) {
+      el.setAttribute('title', originalTitle);
+    }
+  }
+
+  /**
+   * Keeps track of original translated title per element, handles YouTube DOM recycling,
+   * and coexists with DeArrow (preserving DeArrow titles in the original language while
+   * restoring the original title whenever the visible text is in a different language).
+   */
+  function syncElementState(target) {
+    const { videoId, subAnchorEl, cardEl, isShort, isWatchMain } = target;
+    const origEl = target.origEl !== undefined ? target.origEl : target.textEl;
+    const cbEl = target.cbEl || null;
+    const keyEl = origEl || cbEl || target.textEl;
+    if (!keyEl) return;
+
+    trackedTargets.set(keyEl, target);
+
+    const prevKeyVideoId = keyEl.dataset.ytOrigId || keyEl.dataset.ytOrigPendingId;
+    if (prevKeyVideoId && prevKeyVideoId !== videoId) {
+      removeDualSub(subAnchorEl, cardEl);
+    } else {
       removeDualSub(subAnchorEl, cardEl, videoId);
     }
+
+    const origState = syncSpanBaseline(origEl, videoId);
+    const cbState = syncSpanBaseline(cbEl, videoId);
 
     if (!settings.enabled || (isShort && !settings.includeShorts)) {
       restoreElementToTranslated(target);
@@ -436,60 +706,91 @@
     }
 
     const cachedOriginal = titleCache.get(videoId);
-
-    if (!textEl.dataset.ytOrigId) {
-      if (!normCurrent || normCurrent === textEl.dataset.ytOrigStale) {
-        // Text not hydrated yet or still showing previous recycled video's title
-        textEl.dataset.ytOrigPendingId = videoId;
-        if (cachedOriginal) {
-          applyOriginalTitle(target, cachedOriginal);
-          if (isWatchMain) {
-            updateDocumentTitle(cachedOriginal);
-          }
-        } else {
-          queueVideoId(videoId);
-        }
-        return;
-      }
-      delete textEl.dataset.ytOrigPendingId;
-      delete textEl.dataset.ytOrigStale;
-      textEl.dataset.ytOrigId = videoId;
-      textEl.dataset.ytOrigTranslated = currentText;
-    } else {
-      const normApplied = normalizeText(textEl.dataset.ytOrigApplied);
-      const normTranslated = normalizeText(textEl.dataset.ytOrigTranslated);
-      if (normCurrent && normCurrent !== normApplied && normCurrent !== normTranslated) {
-        textEl.dataset.ytOrigTranslated = currentText;
-        delete textEl.dataset.ytOrigApplied;
-      }
+    if (!cachedOriginal) {
+      queueVideoId(videoId);
+      return;
     }
 
-    if (cachedOriginal) {
-      applyOriginalTitle(target, cachedOriginal);
-      if (isWatchMain) {
-        updateDocumentTitle(cachedOriginal);
+    // Check if DeArrow's custom title span is currently visible
+    const cbVisible = Boolean(cbEl && !isElHidden(cbEl));
+
+    if (cbVisible) {
+      // Always keep YouTube's hidden underlying span in original language so DeArrow's
+      // "Show Original Details" button reveals the true original title.
+      if (origEl && origEl !== cbEl) {
+        if (!origEl.dataset.ytOrigApplied) {
+          origEl.dataset.ytOrigDecision = 'hidden-prefill';
+        }
+        applyTitleToSpan(origEl, cachedOriginal);
+      }
+
+      if (!cbState.ready) {
+        cbEl.dataset.ytOrigDecision = 'pending';
+        return;
+      }
+
+      const normOrig = normalizeText(cachedOriginal);
+      const normCb = normalizeText(cbState.baseline);
+      const shouldOverrideCb = isLikelyDifferentLanguage(
+        cachedOriginal,
+        cbState.baseline,
+        origState.baseline
+      );
+
+      if (shouldOverrideCb) {
+        cbEl.dataset.ytOrigDecision = 'override';
+        applyOriginalTitle({ ...target, textEl: cbEl }, cachedOriginal);
+        if (isWatchMain) {
+          updateDocumentTitle(cachedOriginal);
+        }
+      } else {
+        // Same language as original: keep DeArrow's anti-clickbait title intact!
+        cbEl.dataset.ytOrigDecision = 'keep';
+        if (cbEl.dataset.ytOrigApplied) {
+          restoreSpanBaseline(cbEl);
+        }
+        if (normCb && subAnchorEl && subAnchorEl !== cbEl && subAnchorEl.hasAttribute('title')) {
+          subAnchorEl.setAttribute('title', normCb);
+        }
+        if (target.linkEl && target.linkEl !== cbEl && normCb) {
+          if (target.linkEl.hasAttribute('title')) {
+            target.linkEl.setAttribute('title', normCb);
+          }
+          if (target.linkEl.hasAttribute('aria-label')) {
+            target.linkEl.setAttribute('aria-label', normCb);
+          }
+        }
+        removeDualSub(subAnchorEl, cardEl);
+        if (isWatchMain && normCb) {
+          updateDocumentTitle(normCb);
+        }
       }
       return;
     }
 
-    queueVideoId(videoId);
+    // No visible DeArrow custom title: apply original title to YouTube's title span
+    if (origEl) {
+      delete origEl.dataset.ytOrigDecision;
+      if (!origState.ready) {
+        applyTitleToSpan(origEl, cachedOriginal);
+        if (isWatchMain) {
+          updateDocumentTitle(cachedOriginal);
+        }
+        return;
+      }
+      applyOriginalTitle({ ...target, textEl: origEl }, cachedOriginal);
+      if (isWatchMain) {
+        updateDocumentTitle(cachedOriginal);
+      }
+    }
   }
 
   function applyOriginalTitle(target, originalTitle) {
     const { videoId, textEl, linkEl, subAnchorEl, cardEl } = target;
     const translatedBaseline = textEl.dataset.ytOrigTranslated || '';
 
-    if (textEl.textContent !== originalTitle) {
-      textEl.textContent = originalTitle;
-    }
-    if (textEl.hasAttribute('is-empty')) {
-      textEl.removeAttribute('is-empty');
-    }
-    textEl.dataset.ytOrigApplied = originalTitle;
+    applyTitleToSpan(textEl, originalTitle);
 
-    if (textEl.hasAttribute('title')) {
-      textEl.setAttribute('title', originalTitle);
-    }
     if (subAnchorEl && subAnchorEl !== textEl && subAnchorEl.hasAttribute('title')) {
       subAnchorEl.setAttribute('title', originalTitle);
     }
@@ -518,21 +819,25 @@
   }
 
   function restoreElementToTranslated(target) {
-    const { textEl, linkEl, subAnchorEl, cardEl, isWatchMain } = target;
-    if (!textEl) return;
+    const { linkEl, subAnchorEl, cardEl, isWatchMain } = target;
+    const origEl = target.origEl !== undefined ? target.origEl : target.textEl;
+    const cbEl = target.cbEl || null;
 
-    const translated = textEl.dataset.ytOrigTranslated;
-    if (translated && textEl.textContent !== translated) {
-      textEl.textContent = translated;
-    }
-    delete textEl.dataset.ytOrigApplied;
+    restoreSpanBaseline(origEl);
+    restoreSpanBaseline(cbEl);
+
+    const activeEl = cbEl && !isElHidden(cbEl) ? cbEl : origEl;
+    const translated = activeEl && activeEl.dataset ? activeEl.dataset.ytOrigTranslated : '';
 
     if (translated) {
-      if (textEl.hasAttribute('title')) {
-        textEl.setAttribute('title', translated);
+      if (subAnchorEl && subAnchorEl !== activeEl && subAnchorEl.hasAttribute('title')) {
+        subAnchorEl.setAttribute('title', translated);
       }
-      if (linkEl && linkEl !== textEl && linkEl.hasAttribute('title')) {
+      if (linkEl && linkEl !== activeEl && linkEl.hasAttribute('title')) {
         linkEl.setAttribute('title', translated);
+      }
+      if (linkEl && linkEl !== activeEl && linkEl.hasAttribute('aria-label')) {
+        linkEl.setAttribute('aria-label', translated);
       }
       if (isWatchMain) {
         updateDocumentTitle(translated);
@@ -600,6 +905,7 @@
       }
 
       reapplyVisibleElements();
+      scanPage();
     } catch {
       // Extension context may be invalidated on reload; safe to ignore
     }
@@ -627,11 +933,28 @@
     if (card.dataset.ytOrigObserved === '1') {
       const target = resolveCardTarget(card);
       if (target) {
-        const applied = target.textEl.dataset.ytOrigApplied;
-        const needsSync =
-          target.textEl.dataset.ytOrigId !== target.videoId ||
-          !applied ||
-          target.textEl.textContent !== applied;
+        const origEl = target.origEl !== undefined ? target.origEl : target.textEl;
+        const cbEl = target.cbEl || null;
+        let needsSync = false;
+
+        if (cbEl && !isElHidden(cbEl)) {
+          const decision = cbEl.dataset.ytOrigDecision;
+          const cbApplied = cbEl.dataset.ytOrigApplied;
+          needsSync =
+            cbEl.dataset.ytOrigId !== target.videoId ||
+            !decision ||
+            decision === 'pending' ||
+            (decision === 'override' && cbEl.textContent !== cbApplied) ||
+            (origEl && origEl.dataset.ytOrigId !== target.videoId);
+        } else if (origEl) {
+          const applied = origEl.dataset.ytOrigApplied;
+          needsSync =
+            origEl.dataset.ytOrigId !== target.videoId ||
+            origEl.dataset.ytOrigDecision === 'hidden-prefill' ||
+            !applied ||
+            origEl.textContent !== applied;
+        }
+
         if (needsSync && (titleCache.has(target.videoId) || isNearViewport(card))) {
           syncElementState(target);
         }
@@ -704,6 +1027,18 @@
           shouldScan = true;
           break;
         }
+        if (m.type === 'attributes' && m.attributeName === 'style') {
+          const targetEl = m.target;
+          if (
+            targetEl instanceof Element &&
+            (targetEl.classList.contains('cbCustomTitle') ||
+              targetEl.matches('span.yt-core-attributed-string, span.ytAttributedStringHost, yt-formatted-string')) &&
+            targetEl.closest('h3, h1, #video-title')
+          ) {
+            shouldScan = true;
+            break;
+          }
+        }
         if (m.type === 'characterData') {
           const parentEl = m.target.parentElement;
           if (
@@ -725,7 +1060,7 @@
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ['href', 'video-id', 'is-active', 'hidden', 'selected'],
+      attributeFilter: ['href', 'video-id', 'is-active', 'hidden', 'selected', 'style'],
       characterData: true
     });
 
@@ -772,8 +1107,17 @@
       restoredVideoIds.clear();
       retryCounts.clear();
       for (const target of trackedTargets.values()) {
+        if (target.origEl) {
+          delete target.origEl.dataset.ytOrigApplied;
+          delete target.origEl.dataset.ytOrigDecision;
+        }
+        if (target.cbEl) {
+          delete target.cbEl.dataset.ytOrigApplied;
+          delete target.cbEl.dataset.ytOrigDecision;
+        }
         if (target.textEl) {
           delete target.textEl.dataset.ytOrigApplied;
+          delete target.textEl.dataset.ytOrigDecision;
         }
         removeDualSub(target.subAnchorEl, target.cardEl);
       }
