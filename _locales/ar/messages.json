@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "العناوين الأصلية ليوتيوب"
+  },
+  "extDescription": {
+    "message": "يحافظ على عرض العناوين الأصلية لفيديوهات يوتيوب بدون ترجمة تلقائية ومجانًا."
+  },
+  "popupHeading": {
+    "message": "العناوين الأصلية"
+  },
+  "popupSubtitle": {
+    "message": "إلغاء ترجمة عناوين يوتيوب"
+  },
+  "statusOn": {
+    "message": "مفعّل"
+  },
+  "statusOff": {
+    "message": "متوقف"
+  },
+  "enableLabel": {
+    "message": "تفعيل الإضافة"
+  },
+  "enableHint": {
+    "message": "عرض العنوان الأصلي تلقائيًا"
+  },
+  "shortsLabel": {
+    "message": "تضمين Shorts"
+  },
+  "shortsHint": {
+    "message": "استعادة عناوين مقاطع الشورتس"
+  },
+  "displayModeTitle": {
+    "message": "طريقة العرض"
+  },
+  "modeOriginalName": {
+    "message": "الأصلي فقط"
+  },
+  "modeOriginalDesc": {
+    "message": "استبدال كامل بالعنوان الأصلي"
+  },
+  "modeDualName": {
+    "message": "الأصلي + المترجم"
+  },
+  "modeDualDesc": {
+    "message": "الأصلي مع الترجمة بخط خفيف تحته"
+  },
+  "statRestored": {
+    "message": "مستعاد بالصفحة"
+  },
+  "statCached": {
+    "message": "محفوظ بالكاش"
+  },
+  "clearCacheBtn": {
+    "message": "مسح الكاش وإعادة الفحص"
+  },
+  "clearingCacheBtn": {
+    "message": "جاري المسح..."
+  },
+  "clearedCacheBtn": {
+    "message": "تم المسح وإعادة الفحص!"
+  },
+  "advancedSummary": {
+    "message": "إعدادات متقدمة (اختياري)"
+  },
+  "advancedHint": {
+    "message": "الإضافة تعمل مجانًا بدون أي مفتاح. اختياريًا يمكنك وضع YouTube Data API v3 Key مجاني لدمج 50 فيديو بطلب واحد."
+  },
+  "apiKeyPlaceholder": {
+    "message": "AIzaSy... (اختياري)"
+  },
+  "saveBtn": {
+    "message": "حفظ"
+  },
+  "apiSavedMsg": {
+    "message": "تم حفظ المفتاح بنجاح"
+  },
+  "apiClearedMsg": {
+    "message": "تم مسح المفتاح (سيتم استخدام الوضع المجاني)"
+  },
+  "translatedPrefix": {
+    "message": "الترجمة:"
+  }
+}

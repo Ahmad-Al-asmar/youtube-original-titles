@@ -1,0 +1,58 @@
+name: Build and Release Extension
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate JavaScript and JSON
+        run: |
+          node --check background.js
+          node --check content.js
+          node --check popup.js
+          node -e "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('_locales/en/messages.json', 'utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('_locales/ar/messages.json', 'utf8'))"
+
+      - name: Package extension zip
+        run: |
+          VERSION="${GITHUB_REF_NAME:-$(node -p "require('./manifest.json').version")}"
+          ZIP_NAME="youtube-original-titles-${VERSION}.zip"
+          mkdir -p dist
+          zip -r "dist/${ZIP_NAME}" \
+            manifest.json \
+            background.js \
+            content.js \
+            content.css \
+            popup.html \
+            popup.css \
+            popup.js \
+            LICENSE \
+            icons \
+            _locales
+          echo "ZIP_PATH=dist/${ZIP_NAME}" >> "$GITHUB_ENV"
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" "${ZIP_PATH}" \
+            --title "YouTube Original Titles ${GITHUB_REF_NAME}" \
+            --generate-notes

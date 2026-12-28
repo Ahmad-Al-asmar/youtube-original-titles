@@ -1,0 +1,25 @@
+.yt-orig-translated-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--yt-spec-text-secondary, #888);
+  opacity: 0.85;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  text-align: start;
+}
+
+.yt-orig-sub-label,
+.yt-orig-sub-text {
+  unicode-bidi: isolate;
+}
+
+ytd-watch-metadata .yt-orig-translated-sub {
+  font-size: 13px;
+  margin-top: 4px;
+  white-space: normal;
+}

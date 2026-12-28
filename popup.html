@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Original Titles</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Logo" class="logo" />
+        <div>
+          <h1 data-i18n="popupHeading">Original Titles</h1>
+          <p class="subtitle" data-i18n="popupSubtitle">Disable YouTube title auto-translation</p>
+        </div>
+      </div>
+      <span id="statusBadge" class="badge badge-on" data-i18n="statusOn">Active</span>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <div class="row-text">
+          <span class="label" data-i18n="enableLabel">Enable Extension</span>
+          <span class="hint" data-i18n="enableHint">Automatically show original titles</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="enabledToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <div class="row-text">
+          <span class="label" data-i18n="shortsLabel">Include Shorts</span>
+          <span class="hint" data-i18n="shortsHint">Restore titles for YouTube Shorts</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="shortsToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title" data-i18n="displayModeTitle">Display Mode</div>
+      <div class="mode-group">
+        <label class="mode-option">
+          <input type="radio" name="displayMode" value="original" checked />
+          <div class="mode-box">
+            <span class="mode-name" data-i18n="modeOriginalName">Original Only</span>
+            <span class="mode-desc" data-i18n="modeOriginalDesc">Replace completely with original title</span>
+          </div>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="displayMode" value="dual" />
+          <div class="mode-box">
+            <span class="mode-name" data-i18n="modeDualName">Original + Translated</span>
+            <span class="mode-desc" data-i18n="modeDualDesc">Show translated title subtly below</span>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div id="tabRestored" class="stat-value">0</div>
+        <div class="stat-label" data-i18n="statRestored">Restored on page</div>
+      </div>
+      <div class="stat-card">
+        <div id="cacheCount" class="stat-value">0</div>
+        <div class="stat-label" data-i18n="statCached">Cached titles</div>
+      </div>
+    </section>
+
+    <button id="clearCacheBtn" class="btn-secondary" type="button" data-i18n="clearCacheBtn">
+      Clear Cache & Rescan
+    </button>
+
+    <details class="advanced">
+      <summary data-i18n="advancedSummary">Advanced Settings (Optional)</summary>
+      <div class="advanced-body">
+        <p class="hint" data-i18n="advancedHint">
+          Works 100% free without any key. Optionally add a free YouTube Data API v3 key to batch 50 videos per request.
+        </p>
+        <div class="api-row">
+          <input
+            type="password"
+            id="apiKeyInput"
+            data-i18n-placeholder="apiKeyPlaceholder"
+            placeholder="AIzaSy... (optional)"
+            autocomplete="off"
+          />
+          <button id="saveApiBtn" class="btn-primary" type="button" data-i18n="saveBtn">Save</button>
+        </div>
+        <div id="apiMsg" class="msg"></div>
+      </div>
+    </details>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

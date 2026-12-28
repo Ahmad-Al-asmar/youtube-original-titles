@@ -1,0 +1,83 @@
+{
+  "extName": {
+    "message": "YouTube Original Titles"
+  },
+  "extDescription": {
+    "message": "Restore original untranslated YouTube video titles automatically without paid APIs."
+  },
+  "popupHeading": {
+    "message": "Original Titles"
+  },
+  "popupSubtitle": {
+    "message": "Disable YouTube title auto-translation"
+  },
+  "statusOn": {
+    "message": "Active"
+  },
+  "statusOff": {
+    "message": "Paused"
+  },
+  "enableLabel": {
+    "message": "Enable Extension"
+  },
+  "enableHint": {
+    "message": "Automatically show original titles"
+  },
+  "shortsLabel": {
+    "message": "Include Shorts"
+  },
+  "shortsHint": {
+    "message": "Restore titles for YouTube Shorts"
+  },
+  "displayModeTitle": {
+    "message": "Display Mode"
+  },
+  "modeOriginalName": {
+    "message": "Original Only"
+  },
+  "modeOriginalDesc": {
+    "message": "Replace completely with original title"
+  },
+  "modeDualName": {
+    "message": "Original + Translated"
+  },
+  "modeDualDesc": {
+    "message": "Show translated title subtly below"
+  },
+  "statRestored": {
+    "message": "Restored on page"
+  },
+  "statCached": {
+    "message": "Cached titles"
+  },
+  "clearCacheBtn": {
+    "message": "Clear Cache & Rescan"
+  },
+  "clearingCacheBtn": {
+    "message": "Clearing..."
+  },
+  "clearedCacheBtn": {
+    "message": "Cleared & Rescanning!"
+  },
+  "advancedSummary": {
+    "message": "Advanced Settings (Optional)"
+  },
+  "advancedHint": {
+    "message": "Works 100% free without any key. Optionally add a free YouTube Data API v3 key to batch 50 videos per request."
+  },
+  "apiKeyPlaceholder": {
+    "message": "AIzaSy... (optional)"
+  },
+  "saveBtn": {
+    "message": "Save"
+  },
+  "apiSavedMsg": {
+    "message": "API key saved"
+  },
+  "apiClearedMsg": {
+    "message": "Key cleared (using free mode)"
+  },
+  "translatedPrefix": {
+    "message": "Translated:"
+  }
+}
