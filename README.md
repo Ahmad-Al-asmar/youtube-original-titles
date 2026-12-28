@@ -1,8 +1,31 @@
-# YouTube Original Titles
+<p align="center">
+  <img src="icons/icon128.png" alt="YouTube Original Titles Logo" width="72" />
+</p>
 
-A free, lightweight, open-source **Manifest V3** Chrome/Chromium extension that restores the **original untranslated titles** of YouTube videos and prevents YouTube's automatic title translation.
+<h1 align="center">YouTube Original Titles</h1>
+
+<p align="center">
+  A free, lightweight, open-source <strong>Manifest V3</strong> Chrome/Chromium extension that restores the <strong>original untranslated titles</strong> of YouTube videos and prevents YouTube's automatic title translation.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Ahmad-Al-asmar/youtube-original-titles/releases/latest">
+    <img src="https://img.shields.io/github/v/release/Ahmad-Al-asmar/youtube-original-titles?style=flat-square&color=ff2626" alt="Latest Release" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/github/license/Ahmad-Al-asmar/youtube-original-titles?style=flat-square" alt="MIT License" />
+  </a>
+</p>
 
 Works out of the box with **zero configuration and no paid APIs**.
+
+## Preview
+
+### Before & After
+![Before and After Comparison](assets/before-after.png)
+
+### Extension Popup (English & Arabic UI)
+![Extension Popup Preview](assets/popup-preview.png)
 
 ## Features
 - **100% Free & Zero Setup:** Works immediately using YouTube's public `oEmbed` endpoint with `youtubei/v1/player` and `/watch` metadata fallbacks (optional support for your own free YouTube Data API v3 key for 50-video batching).
