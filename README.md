@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Ahmad-Al-asmar/youtube-original-titles/releases/latest">
-    <img src="https://img.shields.io/github/v/release/Ahmad-Al-asmar/youtube-original-titles?style=flat-square&color=ff2626" alt="Latest Release" />
+  <a href="https://github.com/ahmadalasmar8/youtube-original-titles/releases/latest">
+    <img src="https://img.shields.io/github/v/release/ahmadalasmar8/youtube-original-titles?style=flat-square&color=ff2626" alt="Latest Release" />
   </a>
   <a href="LICENSE">
-    <img src="https://img.shields.io/github/license/Ahmad-Al-asmar/youtube-original-titles?style=flat-square" alt="MIT License" />
+    <img src="https://img.shields.io/github/license/ahmadalasmar8/youtube-original-titles?style=flat-square" alt="MIT License" />
   </a>
 </p>
 
@@ -43,7 +43,7 @@ Works out of the box with **zero configuration and no paid APIs**.
 ## Installation
 
 ### Option 1: Install from Releases (Recommended)
-1. Download the latest `.zip` archive from the [Releases](https://github.com/Ahmad-Al-asmar/youtube-original-titles/releases) page and extract it.
+1. Download the latest `.zip` archive from the [Releases](https://github.com/ahmadalasmar8/youtube-original-titles/releases) page and extract it.
 2. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
 3. Enable **Developer mode** (top right).
 4. Click **Load unpacked** and select the extracted folder.
@@ -51,7 +51,7 @@ Works out of the box with **zero configuration and no paid APIs**.
 ### Option 2: Load Directly from Source
 1. Clone this repository:
    ```bash
-   git clone https://github.com/Ahmad-Al-asmar/youtube-original-titles.git
+   git clone https://github.com/ahmadalasmar8/youtube-original-titles.git
    ```
 2. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the cloned folder.
 
